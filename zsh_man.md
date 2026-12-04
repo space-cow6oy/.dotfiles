@@ -36,6 +36,7 @@
 ```
 rm ~/.zshrc
 ln -s ~/.dotfiles/.zshrc ~/ 
+```
 
 ## Как включить плагины
 
@@ -56,7 +57,7 @@ git clone https://github.com/zsh-users/zsh-syntax-highlighting ${ZSH_CUSTOM:-~/.
 source ~/.zshrc
 ```
 
-# power10k
+## power10k
 git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
 
 

@@ -33,10 +33,8 @@ eval "$(zoxide init zsh)"
 alias cd="z"
 alias c="clear"
 
-alias vi='nvim'
-alias dots='cd ~/.dotfiles/'
 alias nvc='cd ~/.dotfiles/nvim && nvim'
-alias plat='cd ~/projects/platform/ && nvim'
+alias okular='QT_SCALE_FACTOR=1.5 /Applications/Okular.app/Contents/MacOS/okular'
 
 # alias nvim='XDG_CONFIG_HOME=~/.config/nvim_main/ nvim'
 
@@ -66,3 +64,8 @@ export NVM_DIR="$HOME/.nvm"
 export PATH="$HOME/bin:$PATH"
 bindkey '^[l' autosuggest-accept
 bindkey '¬' autosuggest-accept
+
+# opencode
+export PATH=/Users/artem/.opencode/bin:$PATH
+export EDITOR="nvim"
+export VISUAL="nvim"

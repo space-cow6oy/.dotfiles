@@ -13,7 +13,6 @@ default-root-container-orientation = 'auto'
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
 
-
 # Отступы между окнами и краями экрана
 [gaps]
 inner.horizontal = 0
@@ -53,7 +52,7 @@ shift-ctrl-0 = 'move-node-to-workspace 10'
 # Telegram -> рабочий стол 4
 [[on-window-detected]]
 if = 'test %{app-bundle-id} = com.tdesktop.Telegram'
-run = 'move-node-to-workspace 4'
+run = 'move-node-to-workspace 5'
 
 # Firefox -> рабочий стол 3
 [[on-window-detected]]
@@ -66,6 +65,6 @@ run = 'move-node-to-workspace 1'
 
 
 # Все остальные приложения -> рабочий стол 5
-[[on-window-detected]]
-if = 'true'
-run = 'move-node-to-workspace 5'
+# [[on-window-detected]]
+# if = 'true'
+# run = 'move-node-to-workspace 4'
