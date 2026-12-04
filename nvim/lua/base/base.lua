@@ -4,6 +4,7 @@ vim.scriptencoding = "utf-8"
 vim.opt.scrolloff = 4
 vim.opt.swapfile = false
 vim.opt.clipboard = "unnamedplus"
+vim.opt.mousescroll = "ver:1,hor:1"
 vim.api.nvim_set_option_value("colorcolumn", "80", {})
 vim.opt.cursorline = true
 vim.opt.termguicolors = true
@@ -16,16 +17,17 @@ vim.opt.softtabstop = 2
 vim.opt.signcolumn="yes:1"
 vim.opt.termguicolors = true
 
+
 -- RUSSIAN
 local cmd = vim.cmd
 cmd("set keymap=russian-jcukenwin")
 cmd("set iminsert=0")
 cmd("set imsearch=0")
 cmd("highlight lCursor guifg=NONE guibg=Cyan")
-vim.keymap.set("i", "kk", "<C-^>")
+vim.keymap.set("i", "ij", "<C-^>")
 
 vim.g.mapleader = " "
-vim.keymap.set("i", "kj", "<C-c>")
+vim.keymap.set("i", "kk", "<C-c>")
 vim.keymap.set({ "v", "n" }, "J", "<C-d>")
 vim.keymap.set({ "v", "n" }, "K", "<C-u>")
 vim.keymap.set({ "v", "n" }, "H", "^")
@@ -33,8 +35,7 @@ vim.keymap.set({ "v", "n" }, "L", "$")
 vim.keymap.set({ "v"}, "L", "$h")
 vim.keymap.set("n", "<leader>w", ":w<CR>")
 vim.keymap.set("n", "<leader>q", ":q<CR>")
-vim.keymap.set("t", "<Esc>", "<C-\\><C-n>")
-vim.keymap.set("t", "kj", "<C-\\><C-n>")
+vim.keymap.set("t", "<C-k><C-k>", "<C-\\><C-n>")
 vim.keymap.set("n", "<leader>cc", ":cclose<CR>")
 vim.keymap.set("n", "<leader>co", ":copen<CR>")
 vim.api.nvim_set_keymap("i", "<C-space>", "<C-x><C-o>", { noremap = true, silent = true })
@@ -55,13 +56,13 @@ vim.o.wildcharm=9
 
 -- QUICKFIX
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = "qf", -- тип файла 'qf' означает quickfix
-  callback = function()
-    -- Включаем перенос длинных строк
-    vim.wo.wrap = true
-    -- Опционально: переносить строки по словам, а не резать посреди буквы
-    vim.wo.linebreak = true
-  end,
+	pattern = "qf", -- тип файла 'qf' означает quickfix
+	callback = function()
+		-- Включаем перенос длинных строк
+		vim.wo.wrap = true
+		-- Опционально: переносить строки по словам, а не резать посреди буквы
+		vim.wo.linebreak = true
+	end,
 })
 
 vim.keymap.set("n", "<C-j>", "<cmd>cnext<CR>")
@@ -76,7 +77,7 @@ vim.opt.path:append("**")
 -- Настраиваем генерацию списка файлов через unix find при нажатии Tab
 -- Игнорируем node_modules, .git, dist и build
 if vim.fn.executable("find") == 1 then
-  vim.opt.wildignore:append({ "*/node_modules/*", "*/.git/*", "*/dist/*", "*/build/*" })
+	vim.opt.wildignore:append({ "*/node_modules/*", "*/.git/*", "*/dist/*", "*/build/*" })
 end
 
 
@@ -87,42 +88,21 @@ local autocmd = vim.api.nvim_create_autocmd
 local augroup = vim.api.nvim_create_augroup
 
 autocmd("FileType", {
-  pattern = "*",
-  callback = function()
-    -- Disable comment on new line
-    vim.opt.formatoptions:remove({ "c", "r", "o" })
-  end,
-  group = augroup("General", { clear = true }),
-  desc = "Disable New Line Comment",
+	pattern = "*",
+	callback = function()
+		-- Disable comment on new line
+		vim.opt.formatoptions:remove({ "c", "r", "o" })
+	end,
+	group = augroup("General", { clear = true }),
+	desc = "Disable New Line Comment",
 })
 
--- MINI ICONS
-vim.pack.add({"https://github.com/nvim-mini/mini.icons"})
-icons = require("mini.icons")
-icons.setup()
 
 
--- AUTOPAIRS
-vim.pack.add({"https://github.com/windwp/nvim-autopairs"})
-autopairs = require("nvim-autopairs")
-autopairs.setup()
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { "*.lua",  "*.md" },
+  callback = function() vim.treesitter.start() end,
+})
 
--- TABOUT
-vim.pack.add({"https://github.com/kawre/neotab.nvim"})
-tabout = require("neotab")
-tabout.setup({
-	  event = "InsertEnter",
-    opts = {
-        -- configuration goes here
-    },
-}
-)
 
--- SPIDER
-vim.pack.add({"https://github.com/chrisgrieser/nvim-spider"})
-spider = require("spider")
-spider.setup()
 
-vim.keymap.set({ "n", "o", "x" }, "w", "<cmd>lua require('spider').motion('w')<CR>")
-vim.keymap.set({ "n", "o", "x" }, "e", "<cmd>lua require('spider').motion('e')<CR>")
-vim.keymap.set({ "n", "o", "x" }, "b", "<cmd>lua require('spider').motion('b')<CR>")

@@ -8,4 +8,3 @@ vim.api.nvim_set_keymap("c", "<A-h>", "<C-c>", {})
 vim.api.nvim_set_keymap("c", "<A-k>", "<C-p>", {})
 vim.api.nvim_set_keymap("c", "<A-l>", "<Cr>", {})
 -- vim.api.nvim_set_keymap("c", "<A-l>", "<C-y>", {})
-

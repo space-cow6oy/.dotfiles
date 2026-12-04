@@ -4,30 +4,17 @@ mason = require("mason")
 mason.setup({
   ensure_installed = {
 	"lus_ls",
-	"ruff",
-	"marksman",
-	"emmet_language_server",
-	"lua_ls",
-	"pylsp",
-	"ruff",
-	"stylelint_lsp",
 	"stylua",
+	"marksman",
   }
 })
 
 vim.pack.add({"https://github.com/mason-org/mason-lspconfig.nvim"})
 mason_lsp = require("mason-lspconfig")
 mason_lsp.setup({
-
         ensure_installed = {
           "lua_ls",
           "marksman",
-          "pylsp",
-          "ruff",
-          "tailwindcss",
-          "emmet_language_server",
-          "djlsp",
-		  "tsgo"
         }
 })
 
@@ -39,13 +26,33 @@ vim.pack.add{
 vim.lsp.enable({
   "stylua",
   "lua_ls",
-  "pylsp",
   "marksman",
-  "ruff",
-  "emmet_language_server",
-  "tailwindcss",
-  "tsgo"
+	"turtle_lsp"
 })
+vim.filetype.add({
+  extension = { ttl = "turtle", turtle = "turtle", nq = "nquads", jsonld = "jsonld" },
+})
+vim.lsp.config("turtle_lsp", {
+  settings = { turtle = {
+    reasoning = { rules = "default", diagnostics = true },
+    query = { reasoning = "default" },
+  } },
+})
+vim.lsp.config("turtle_lsp", {
+  cmd = { "turtle-lsp" },
+  filetypes = { "turtle", "trig", "ntriples", "nquads", "jsonld", "sparql" },
+  root_markers = { "turtle-lsp.json", ".git", "prefixes.ttl" },
+})
+vim.lsp.enable("turtle_lsp")
+
+-- "@prefix ex: <...>", "PREFIX ex: <...>" and "SubClassOf(ex:A ex:B)" look
+-- like a Vim modeline (" ex:"), which raises E518 on open. Turn modelines
+-- off for Turtle, TriG, SPARQL, .ofn, .owl, .rdf and .owx files.
+vim.api.nvim_create_autocmd("BufReadPre", {
+  pattern = { "*.ttl", "*.turtle", "*.trig", "*.rq", "*.sparql", "*.ofn", "*.owl", "*.rdf", "*.owx" },
+  callback = function() vim.opt_local.modeline = false end,
+})
+
 
 vim.keymap.set({ "n" }, "gs", function()
   vim.lsp.buf.signature_help({ border = "rounded" })
@@ -72,24 +79,4 @@ vim.api.nvim_create_autocmd('LspAttach', {
 			vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
 		end
 	end,
-})
-
--- AUTOTAG
-vim.pack.add({"https://github.com/windwp/nvim-ts-autotag"})
-autotag = require("nvim-ts-autotag")
-autotag.setup({
-	 opts = {
-    -- Defaults
-    enable_close = true, -- Auto close tags
-    enable_rename = true, -- Auto rename pairs of tags
-    enable_close_on_slash = false -- Auto close on trailing </
-  },
-  }
-)
--- DISABLE tailwind colors highlight in jsx files
-vim.api.nvim_create_autocmd('LspAttach', {
-  callback = function(ev)
-    -- Disable document colors
-    vim.lsp.document_color.enable(false, { bufnr = ev.buf })
-  end,
 })

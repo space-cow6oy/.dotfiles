@@ -1,0 +1,39 @@
+@prefix ex: <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Classes
+
+ex:Person
+    a owl:Class ;
+    rdfs:label "Person" .
+
+ex:Company
+    a owl:Class ;
+    rdfs:label "Company" .
+
+# Properties
+
+ex:worksAt
+    a owl:ObjectProperty ;
+    rdfs:label "works at" ;
+    rdfs:comment "Connects a person to the company they work for." .
+
+# Company instance
+
+ex:Acme
+    a ex:Company ;
+    rdfs:label "Acme Corporation" .
+
+# SHACL validation
+
+ex:WorksAtSubjectShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf ex:worksAt ;
+    sh:class ex:Person .
+
+ex:WorksAtObjectShape
+    a sh:NodeShape ;
+    sh:targetObjectsOf ex:worksAt ;
+    sh:class ex:Company .
