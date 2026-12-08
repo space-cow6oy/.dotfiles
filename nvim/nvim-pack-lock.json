@@ -20,6 +20,10 @@
       "rev": "d5f7b0db4559eb14c1c6c9e88aae95b9a79df408",
       "src": "https://github.com/nvim-mini/mini.base16"
     },
+    "mini.extra": {
+      "rev": "4384356a18a230de6f4c930a8fc720085c3fa0df",
+      "src": "https://github.com/nvim-mini/mini.extra"
+    },
     "mini.files": {
       "rev": "57eb96a828f80efb8095a611e3aafcfa43548f8b",
       "src": "https://github.com/nvim-mini/mini.files"
@@ -39,6 +43,10 @@
     "mini.jump2d": {
       "rev": "f9a6b414b662c02d599774ea3b4b49cdb1d95aa5",
       "src": "https://github.com/nvim-mini/mini.jump2d"
+    },
+    "mini.pick": {
+      "rev": "da1e0a2ffc88e25a69261624668f11b48268146b",
+      "src": "https://github.com/nvim-mini/mini.pick"
     },
     "neogit": {
       "rev": "8fd90675caf8b847280ca56f464b66030adad876",

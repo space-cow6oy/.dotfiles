@@ -4,7 +4,7 @@
 
 > [!IMPORTATN] 
 > **better separation of features with dependensies**
-> - [ ] better separation of features with dependensies
+> - [x] better separation of features with dependensies
 
 >> **no deps features**
 - [x] доработка команды MF
