@@ -8,7 +8,7 @@ local function reload_workflow()
 	end
 
 	local ok, error = pcall(function()
-		require("workflow").setup()
+		require("dev").setup()
 	end)
 
 	if ok then 

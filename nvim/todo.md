@@ -8,19 +8,19 @@
 
 >> **no deps features**
 - [x] доработка команды MF
-- [ ] new empty buffer
-- [ ] доработка переименований через мой git grep + cdo (qf) или 
- дополнительный плагин [quicker](https://github.com/stevearc/quicker.nvim)
+- [x] new empty buffer
+- [x] переименование через мой git grep + cdo s/one/two/g(c) + cfdo update или
+  дополнительный плагин 
+- [x] git
 - [ ] better picker? (mini\snacks)
-- [ ] git
-- [ ] sessions + arguments(harpoon)
 - [ ] nvim as tmux (не использовать buffers?)
-- [ ] изучить Горячие клавиши внутри cmd
-- [ ] better terminal
-- [ ] изучить фигню которая поторяет команды через `q`
-- [ ] multicursor - встроен с 0.13 или плагин
-- [ ] [trailspace](https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-trailspace.md)
+- [ ] sessions + arguments(harpoon)
+- [ ] изучить Горячие клавиши внутри cmd + работу с визуальным выделением 
 - [ ] spider работает везде кроме маркдаун файлов и ?терминала?
+- [ ] better terminal?
+- [ ] изучить фигню которая поторяет команды через `q`
+- [ ] [trailspace](https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-trailspace.md)
+- [ ] multicursor - встроен с 0.13 или плагин
 
 >> **deps**
 - [ ] images
@@ -35,8 +35,6 @@
 - [ ] tests
 
 >> tweaks
-- [ ] Better statusline or mini.statusline
-- [ ] [starter](https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-starter.md)
 - [ ] [statuscolumn](https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-statuscolumn.md)
 - [ ] [statusline](https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-statusline.md)
 - [ ] [tabline](https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-tabline.md)
@@ -44,8 +42,6 @@
 >> analytics
 - [ ] dadbod
 - [ ] sqlite
-
-
 
 
 ### 
