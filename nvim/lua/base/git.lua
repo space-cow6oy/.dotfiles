@@ -5,6 +5,9 @@ vim.pack.add({ 'https://github.com/neogitorg/neogit' })
 
 
 require("neogit").setup({
+	integrations = {
+		diffview = true,
+	},
 	status = {
 		recent_commit_count = 10,
 	},
