@@ -1,7 +1,7 @@
 vim.pack.add({ 'https://github.com/nvim-lua/plenary.nvim' })
 require('plenary')
-vim.pack.add({ 'https://github.com/neogitorg/neogit' })
 vim.pack.add({"https://github.com/sindrets/diffview.nvim"})
+vim.pack.add({ 'https://github.com/neogitorg/neogit' })
 
 
 require("neogit").setup({
