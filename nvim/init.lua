@@ -5,6 +5,7 @@ require('base.find')
 require('base.grep')
 require('base.theme')
 require('base.mini_files')
+require('base.picker')
 require('base.git')
 require('base.qof_plugins')
 
