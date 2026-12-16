@@ -5,3 +5,5 @@
 	push-all = "!git push origin-gitverse $(git symbolic-ref --short HEAD); git push origin $(git symbolic-ref --short HEAD)"
 [color]
 	status = auto
+[merge]
+    conflictStyle = zdiff3
