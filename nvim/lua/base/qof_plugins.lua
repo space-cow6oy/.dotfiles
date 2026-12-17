@@ -13,7 +13,7 @@ tabout = require("neotab")
 tabout.setup({
 	event = "InsertEnter",
 	opts = {
-		configuration goes here
+		-- configuration goes here
 	},
 })
 
