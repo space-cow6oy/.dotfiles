@@ -1,3 +1,7 @@
+-- markdown
+vim.pack.add({ 'https://github.com/meanderingprogrammer/render-markdown.nvim' })
+require('render-markdown').setup({})
+
 -- AUTOPAIRS
 vim.pack.add({"https://github.com/windwp/nvim-autopairs"})
 autopairs = require("nvim-autopairs")
@@ -9,13 +13,9 @@ tabout = require("neotab")
 tabout.setup({
 	event = "InsertEnter",
 	opts = {
-			-- configuration goes here
+		configuration goes here
 	},
 })
-
--- markdown
-vim.pack.add({ 'https://github.com/meanderingprogrammer/render-markdown.nvim' })
-require('render-markdown').setup({})
 
 -- indent
 vim.pack.add({ 'https://github.com/nvim-mini/mini.indentscope' })
@@ -34,7 +34,7 @@ require('mini.jump2d').setup({
 	 },
  })
 
--- -- SPIDER !!! сконфигурировать чтобы НЕ работал в маркдаун файлах и в 
+-- -- SPIDER !!! сконфигурировать чтобы НЕ работал в маркдаун файлах и в
 -- терминале, в остальных буферах работал
 -- vim.pack.add({"https://github.com/chrisgrieser/nvim-spider"})
 -- spider = require("spider")
@@ -43,3 +43,15 @@ require('mini.jump2d').setup({
 -- vim.keymap.set({ "n", "o", "x" }, "w", "<cmd>lua require('spider').motion('w')<CR>")
 -- vim.keymap.set({ "n", "o", "x" }, "e", "<cmd>lua require('spider').motion('e')<CR>")
 -- vim.keymap.set({ "n", "o", "x" }, "b", "<cmd>lua require('spider').motion('b')<CR>")
+
+-- align
+vim.pack.add({"https://github.com/nvim-mini/mini.align"})
+require("mini.align").setup({})
+
+-- splitjoin
+vim.pack.add({"https://github.com/nvim-mini/mini.splitjoin"})
+require("mini.splitjoin").setup({})
+
+-- trailspace
+vim.pack.add({"https://github.com/nvim-mini/mini.trailspace"})
+require("mini.trailspace").setup()

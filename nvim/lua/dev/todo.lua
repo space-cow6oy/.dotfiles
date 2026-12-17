@@ -5,7 +5,8 @@ local scheduled = {}
 
 -- Собираем все checkbox-задачи через Tree-sitter
 local function collect_tasks(buf)
-    local parser = vim.treesitter.get_parser(buf, "markdown")
+
+ 	local parser = vim.treesitter.get_parser(buf, "markdown")
     local trees = parser:parse()
     local tasks = {}
 
@@ -86,29 +87,30 @@ end
 
 -- Отображаем прогресс
 local function render(buf, tasks)
-    vim.api.nvim_buf_clear_namespace(buf, ns, 0, -1)
 
-    for _, task in ipairs(tasks) do
-        if #task.children > 0 then
-            local done, total = get_progress(task)
+vim.api.nvim_buf_clear_namespace(buf, ns, 0, -1)
 
-            vim.api.nvim_buf_set_extmark(
-                buf,
-                ns,
-                task.row,
-                0,
-                {
-                    virt_text = {
-                        {
-                            string.format(" %d/%d", done, total),
-                            "Comment",
-                        },
-                    },
-                    virt_text_pos = "eol",
-                }
-            )
-        end
-    end
+	for _, task in ipairs(tasks) do
+		if #task.children > 0 then
+				local done, total = get_progress(task)
+
+				vim.api.nvim_buf_set_extmark(
+					buf,
+					ns,
+					task.row,
+					0,
+					{
+						virt_text = {
+							{
+								string.format(" %d/%d", done, total),
+								"Comment",
+							},
+						},
+						virt_text_pos = "eol",
+					}
+				)
+		end
+	end
 end
 
 -- Полное обновление

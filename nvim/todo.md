@@ -1,54 +1,58 @@
 # todo
 
-## wished features
+## my plugins
 
-> [!IMPORTATN] 
-> **better separation of features with dependensies**
-> - [x] better separation of features with dependensies
+- gruvbox
+- render markdown
+- plenary
+- diffnew.nvim
+- neogit
+- neotab
+- spider
+- nvim.autopairs
+- mini.files
+- mini.picker
+- mini.indent
+- mini.align
+- mini.splitjoin
+- mini.trailspace
+- mini.jump2d
+
 
 >> **no deps features**
 - [x] доработка команды MF
 - [x] new empty buffer
 - [x] переименование через мой git grep + cdo s/one/two/g(c) + cfdo update или
-  дополнительный плагин 
+  дополнительный плагин
 - [x] git
-- [ ] better picker? (mini\snacks)
+- [x] mini.align
+- [x] mini.splitjoin
+- [x] mini.trailspace
+- [ ] spider doesnt work inside markdown files and terminal
 - [ ] nvim as tmux (не использовать buffers?)
-- [ ] sessions + arguments(harpoon)
-- [ ] изучить Горячие клавиши внутри cmd + работу с визуальным выделением 
-- [ ] spider работает везде кроме маркдаун файлов и ?терминала?
-- [ ] better terminal?
+- [ ] sessions + arguments(harpoon poon poon)
+- [ ] изучить Горячие клавиши внутри cmd + работу с визуальным выделением
+- [ ] изучить перемещения в insert моде
 - [ ] изучить фигню которая поторяет команды через `q`
-- [ ] [trailspace](https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-trailspace.md)
 - [ ] multicursor - встроен с 0.13 или плагин
+- [ ] markdown plugin for project management
+
 
 >> **deps**
 - [ ] images
 - [ ] pasting images
 - [ ] mermaid?
 
->> **plugin development**
-- [ ] lsp (lua, marksman)
-- [ ] fzf, rg
-- [ ] formatting lua, markdown for 80 linewidth
-- [ ] linting?
-- [ ] tests
-
->> tweaks
-- [ ] [statuscolumn](https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-statuscolumn.md)
-- [ ] [statusline](https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-statusline.md)
-- [ ] [tabline](https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-tabline.md)
-
 >> analytics
 - [ ] dadbod
 - [ ] sqlite
 
+>> **migration for 0 plugins**
+- [ ] сделать свой простой align (align.nvim)
+- [ ] сделать простую обертку для git внутри statusline
+- [ ] сделать свой трейлспейс (200 строк)
+- [ ] сделать свою простую обертку пикера
+- [ ] перейти на dir.lua с mini.files
 
-### 
+###
 knowledge graph completion, link prediction, and triple classification tasks
-
-
-
-
-
-
