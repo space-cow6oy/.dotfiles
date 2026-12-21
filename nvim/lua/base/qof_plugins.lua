@@ -34,16 +34,6 @@ require('mini.jump2d').setup({
 	 },
  })
 
--- -- SPIDER !!! сконфигурировать чтобы НЕ работал в маркдаун файлах и в
--- терминале, в остальных буферах работал
--- vim.pack.add({"https://github.com/chrisgrieser/nvim-spider"})
--- spider = require("spider")
--- spider.setup()
---
--- vim.keymap.set({ "n", "o", "x" }, "w", "<cmd>lua require('spider').motion('w')<CR>")
--- vim.keymap.set({ "n", "o", "x" }, "e", "<cmd>lua require('spider').motion('e')<CR>")
--- vim.keymap.set({ "n", "o", "x" }, "b", "<cmd>lua require('spider').motion('b')<CR>")
-
 -- align
 vim.pack.add({"https://github.com/nvim-mini/mini.align"})
 require("mini.align").setup({})
@@ -55,3 +45,47 @@ require("mini.splitjoin").setup({})
 -- trailspace
 vim.pack.add({"https://github.com/nvim-mini/mini.trailspace"})
 require("mini.trailspace").setup()
+
+
+vim.pack.add({"https://github.com/chrisgrieser/nvim-spider"})
+
+local spider = require("spider")
+spider.setup()
+
+local modes = { "n", "o", "x" }
+local motions = { "w", "e", "b" }
+
+-- Основные маппинги Spider
+for _, motion in ipairs(motions) do
+    vim.keymap.set(
+        modes,
+        motion,
+        "<cmd>lua require('spider').motion('" .. motion .. "')<CR>"
+    )
+end
+
+-- Возвращаем стандартные Vim-маршруты
+local function disable_spider(buf)
+    for _, motion in ipairs(motions) do
+        vim.keymap.set(modes, motion, motion, {
+            buffer = buf,
+            remap = false,
+        })
+    end
+end
+
+-- Markdown
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "markdown",
+    callback = function(ev)
+        disable_spider(ev.buf)
+    end,
+})
+
+-- Terminal
+vim.api.nvim_create_autocmd("TermOpen", {
+    callback = function(ev)
+        disable_spider(ev.buf)
+    end,
+})
+

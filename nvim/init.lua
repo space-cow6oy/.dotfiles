@@ -4,9 +4,12 @@ require('base.mac_keys')
 require('base.find')
 require('base.grep')
 require('base.search_and_replace')
+require('base.tmux')
 require('base.theme')
 require('base.mini_files')
 require('base.picker')
 require('base.git')
 require('base.qof_plugins')
+require('deps')
+
 

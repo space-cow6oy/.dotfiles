@@ -1,3 +1,7 @@
+vim.opt.shiftwidth = 2
+vim.opt.tabstop = 2
+vim.opt.softtabstop = 2
+
 -- use treesitter over syntax
 vim.treesitter.start()
 

@@ -105,4 +105,8 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 
 
+local venv_bin = vim.fn.expand("~/.venvs/nvim-tools/bin")
+if vim.fn.isdirectory(venv_bin) == 1 then
+  vim.env.PATH = venv_bin .. ":" .. vim.env.PATH
+end
 

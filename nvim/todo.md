@@ -28,14 +28,15 @@
 - [x] mini.align
 - [x] mini.splitjoin
 - [x] mini.trailspace
-- [ ] spider doesnt work inside markdown files and terminal
+- [x] spider doesnt work inside markdown files and terminal
 - [ ] nvim as tmux (не использовать buffers?)
 - [ ] sessions + arguments(harpoon poon poon)
 - [ ] изучить Горячие клавиши внутри cmd + работу с визуальным выделением
 - [ ] изучить перемещения в insert моде
 - [ ] изучить фигню которая поторяет команды через `q`
+- [ ] python development
 - [ ] multicursor - встроен с 0.13 или плагин
-- [ ] markdown plugin for project management
+- [ ] markdown plugin for project management?
 
 
 >> **deps**
