@@ -1,6 +1,11 @@
 vim.keymap.set("n", "<leader>t1", ":tabfirst<CR>")
 vim.keymap.set("n", "<leader>t2", ":tabfirst<CR>:tabnext<CR>")
 vim.keymap.set("n", "<leader>t3", ":tabfirst<CR>:tabnext<CR>:tabnext<CR>")
+vim.keymap.set(
+	"n",
+	"<leader>t4",
+	":tabfirst<CR>:tabnext<CR>:tabnext<CR>:tabnext<CR>"
+)
 
 vim.fn.mkdir(vim.fn.stdpath("state"), "p")
 local session_file = vim.fn.stdpath("state") .. "/workspace.vim"
