@@ -34,7 +34,7 @@ vim.keymap.set({ "v", "n" }, "H", "^")
 vim.keymap.set({ "v", "n" }, "L", "$")
 vim.keymap.set({ "v"}, "L", "$h")
 vim.keymap.set("n", "<leader>w", ":w<CR>")
-vim.keymap.set("n", "<leader>q", ":q<CR>")
+vim.keymap.set("n", "<leader>q", ":qa<CR>")
 vim.keymap.set("t", "<C-k><C-k>", "<C-\\><C-n>")
 vim.keymap.set("n", "<leader>cc", ":cclose<CR>")
 vim.keymap.set("n", "<leader>co", ":copen<CR>")
@@ -97,6 +97,13 @@ autocmd("FileType", {
 	desc = "Disable New Line Comment",
 })
 
+-- statusline
+vim.o.laststatus = 3
+vim.o.statusline =
+	"%{fnamemodify(getcwd(-1, tabpagenr()), '')}" ..
+	"    %t" ..
+	"%=%c"
+
 
 
 vim.api.nvim_create_autocmd('FileType', {
@@ -109,4 +116,3 @@ local venv_bin = vim.fn.expand("~/.venvs/nvim-tools/bin")
 if vim.fn.isdirectory(venv_bin) == 1 then
   vim.env.PATH = venv_bin .. ":" .. vim.env.PATH
 end
-

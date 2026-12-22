@@ -36,8 +36,9 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
 })
 
 vim.api.nvim_create_autocmd("VimEnter", {
+	once = true,
 	callback = function()
-		if not skip_session 
+		if not skip_session
 			and vim.fn.argc() == 0
 			and vim.v.this_session == ""
 			and vim.fn.filereadable(session_file) == 1
@@ -46,3 +47,14 @@ vim.api.nvim_create_autocmd("VimEnter", {
 		end
 	end
 })
+
+vim.api.nvim_create_user_command("TabName",
+	function(opts)
+		vim.t.project_name = opts.args
+		vim.cmd("redrawstatus")
+	end,
+	{
+		nargs = 1,
+	}
+)
+

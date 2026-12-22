@@ -10,7 +10,7 @@ require("gruvbox").setup({
 		operators = false,
 		folds = false,
 	},
-	transparent_mode = false,
+	transparent_mode = true,
 })
 
 vim.o.background = "dark"

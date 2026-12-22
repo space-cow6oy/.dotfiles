@@ -29,7 +29,7 @@
 - [x] mini.splitjoin
 - [x] mini.trailspace
 - [x] spider doesnt work inside markdown files and terminal
-- [ ] nvim as tmux (не использовать buffers?)
+- [ ] nvim as tmux
 - [ ] sessions + arguments(harpoon poon poon)
 - [ ] изучить Горячие клавиши внутри cmd + работу с визуальным выделением
 - [ ] изучить перемещения в insert моде
