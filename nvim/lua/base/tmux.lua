@@ -6,6 +6,9 @@ vim.keymap.set(
 	"<leader>t4",
 	":tabfirst<CR>:tabnext<CR>:tabnext<CR>:tabnext<CR>"
 )
+vim.keymap.set("n", "<leader>tt", ":tabs<CR>")
+
+local skip_session = vim.env.NVIM_NO_SESSION == "1"
 
 vim.fn.mkdir(vim.fn.stdpath("state"), "p")
 local session_file = vim.fn.stdpath("state") .. "/workspace.vim"
@@ -24,13 +27,18 @@ vim.opt.sessionoptions = {
 
 vim.api.nvim_create_autocmd("VimLeavePre", {
 	callback = function()
+		if skip_session then
+			return
+		end
+
 		vim.cmd("mksession! " .. vim.fn.fnameescape(session_file))
 	end,
 })
 
 vim.api.nvim_create_autocmd("VimEnter", {
 	callback = function()
-		if vim.fn.argc() == 0
+		if not skip_session 
+			and vim.fn.argc() == 0
 			and vim.v.this_session == ""
 			and vim.fn.filereadable(session_file) == 1
 		then
