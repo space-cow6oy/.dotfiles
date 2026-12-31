@@ -6,10 +6,18 @@ local function unix_find_files()
 		-- Формируем команду unix find с исключением папок node_modules, .git и dist
 		-- Ищем совпадение по части имени (case-insensitive -iname)
 		local cmd = {
-			"find", ".",
-			"-type", "d", "(", "-name", ".git", "-o", "-name", "node_modules", "-o", "-name", "venv", "-o", "-name", "dist",
-			")", "-prune",
-			"-o", "-type", "f", "-iname", "*" .. input .. "*", "-print"
+			"find",
+			".",
+			"-type",
+			"d",
+			"(", "-name", ".git", "-o", "-name", "node_modules", "-o", "-name", "venv", "-o", "-name", "dist", ")",
+			"-prune",
+			"-o",
+			"-type",
+			"f",
+			"-iname",
+			"*" .. input .. "*",
+			"-print"
 		}
 
 		-- Запускаем Unix-процесс асинхронно
