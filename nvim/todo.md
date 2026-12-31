@@ -2,16 +2,18 @@
 
 ## my plugins
 
-- gruvbox
 - render markdown
-- plenary
-- diffnew.nvim
-- neogit
-- neotab
-- spider
-- nvim.autopairs
-- mini.files
+- gruvbox
+- ?plenary
+- ?diffview.nvim
+- ?neogit -> mini.git
+- ?neotab -> moving in insert mode
+- ?spider -> mini.jump1d
+- ?nvim.autopairs -> mini.pairs
 - mini.picker
+- mini.files
+- mini.cmdline
+- mini.sessions
 - mini.indent
 - mini.align
 - mini.splitjoin
@@ -20,7 +22,7 @@
 
 
 >> **no deps features**
-- [x] доработка команды MF
+- [ ] доработка команды MF
 - [x] new empty buffer
 - [x] переименование через мой git grep + cdo s/one/two/g(c) + cfdo update или
   дополнительный плагин
@@ -29,8 +31,8 @@
 - [x] mini.splitjoin
 - [x] mini.trailspace
 - [x] spider doesnt work inside markdown files and terminal
-- [ ] nvim as tmux
-- [ ] sessions + arguments(harpoon poon poon)
+- [x] nvim as tmux
+- [x] sessions + arguments(harpoon poon poon)
 - [ ] изучить Горячие клавиши внутри cmd + работу с визуальным выделением
 - [ ] изучить перемещения в insert моде
 - [ ] изучить фигню которая поторяет команды через `q`

@@ -8,9 +8,9 @@
 		".git", -- полезно добавить, чтобы не искать во внутренней кухне git
 	}
 
-	vim.keymap.set("n", "<leader>g", function()
+	vim.keymap.set("n", "<leader>s", function()
 		-- 1. Запрашиваем текст у пользователя
-		local search = vim.fn.input("Git Grep (literal) for: ")
+		local search = vim.fn.input("search for: ")
 		if search == "" then return end
 
 		-- 2. Автоматически превращаем список в строку вида: ':!package.json' ':!node_modules'

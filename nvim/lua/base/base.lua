@@ -34,7 +34,7 @@ vim.keymap.set({ "v", "n" }, "H", "^")
 vim.keymap.set({ "v", "n" }, "L", "$")
 vim.keymap.set({ "v"}, "L", "$h")
 vim.keymap.set("n", "<leader>w", ":w<CR>")
-vim.keymap.set("n", "<leader>q", ":qa<CR>")
+vim.keymap.set({ "v", "n" }, "<leader>q", ":only<CR>:enew<CR>")
 vim.keymap.set("t", "<C-k><C-k>", "<C-\\><C-n>")
 vim.keymap.set("n", "<leader>cc", ":cclose<CR>")
 vim.keymap.set("n", "<leader>co", ":copen<CR>")
@@ -98,11 +98,11 @@ autocmd("FileType", {
 })
 
 -- statusline
-vim.o.laststatus = 3
-vim.o.statusline =
-	"%{fnamemodify(getcwd(-1, tabpagenr()), '')}" ..
-	"    %t" ..
-	"%=%c"
+-- vim.o.laststatus = 3
+-- vim.o.statusline =
+-- 	"%{fnamemodify(getcwd(-1, tabpagenr()), '')}" ..
+-- 	"    %t" ..
+-- 	"%=%c"
 
 
 

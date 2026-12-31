@@ -3,9 +3,12 @@ vim.pack.add({ 'https://github.com/meanderingprogrammer/render-markdown.nvim' })
 require('render-markdown').setup({})
 
 -- AUTOPAIRS
-vim.pack.add({"https://github.com/windwp/nvim-autopairs"})
-autopairs = require("nvim-autopairs")
-autopairs.setup()
+-- vim.pack.add({"https://github.com/windwp/nvim-autopairs"})
+-- autopairs = require("nvim-autopairs")
+-- autopairs.setup()
+vim.pack.add({ 'https://github.com/nvim-mini/mini.pairs' })
+require('mini.pairs').setup()
+
 
 -- TABOUT
 vim.pack.add({"https://github.com/kawre/neotab.nvim"})
@@ -89,3 +92,20 @@ vim.api.nvim_create_autocmd("TermOpen", {
     end,
 })
 
+vim.pack.add({ 'https://github.com/nvim-mini/mini.cmdline' })
+require('mini.cmdline').setup()
+
+-- vim.pack.add({ 'https://github.com/nvim-mini/mini.cursorword' })
+-- require('mini.cursorword').setup()
+
+vim.pack.add({ 'https://github.com/nvim-mini/mini.statusline' })
+require('mini.statusline').setup()
+
+vim.pack.add({ 'https://github.com/nvim-mini/mini.statuscolumn' })
+require('mini.statuscolumn').setup()
+
+vim.pack.add({ 'https://github.com/nvim-mini/mini.starter' })
+require('mini.starter').setup()
+
+vim.pack.add({ 'https://github.com/nvim-mini/mini.diff' })
+require('mini.diff').setup()

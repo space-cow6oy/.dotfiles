@@ -20,9 +20,25 @@
       "rev": "62aa54f41c50181dceff90b55f989efe69ad198c",
       "src": "https://github.com/nvim-mini/mini-git"
     },
+    "mini.align": {
+      "rev": "b66a8300762ba0ec34236c995f6d45031f9d089c",
+      "src": "https://github.com/nvim-mini/mini.align"
+    },
     "mini.base16": {
       "rev": "d5f7b0db4559eb14c1c6c9e88aae95b9a79df408",
       "src": "https://github.com/nvim-mini/mini.base16"
+    },
+    "mini.cmdline": {
+      "rev": "842ae3fe52c49e9724b889790e9d0aaf4110d09a",
+      "src": "https://github.com/nvim-mini/mini.cmdline"
+    },
+    "mini.cursorword": {
+      "rev": "fee9913b2a3c236704e1b53b54b0392e5769f20c",
+      "src": "https://github.com/nvim-mini/mini.cursorword"
+    },
+    "mini.diff": {
+      "rev": "92385df93f81a0934e50c03615865041bc074b28",
+      "src": "https://github.com/nvim-mini/mini.diff"
     },
     "mini.extra": {
       "rev": "4384356a18a230de6f4c930a8fc720085c3fa0df",
@@ -48,9 +64,37 @@
       "rev": "f9a6b414b662c02d599774ea3b4b49cdb1d95aa5",
       "src": "https://github.com/nvim-mini/mini.jump2d"
     },
+    "mini.pairs": {
+      "rev": "e332261859814c307e72458222070f84b6d6f4e8",
+      "src": "https://github.com/nvim-mini/mini.pairs"
+    },
     "mini.pick": {
       "rev": "da1e0a2ffc88e25a69261624668f11b48268146b",
       "src": "https://github.com/nvim-mini/mini.pick"
+    },
+    "mini.sessions": {
+      "rev": "f4a11ab5913cf2947f600f785a9477ca5f7211de",
+      "src": "https://github.com/nvim-mini/mini.sessions"
+    },
+    "mini.splitjoin": {
+      "rev": "f40a3f239ced93213d7dd5ef9a4aee6f5df7f83d",
+      "src": "https://github.com/nvim-mini/mini.splitjoin"
+    },
+    "mini.starter": {
+      "rev": "6bf56c3c2f964917fbdd208bd5ef9fac1a2a644f",
+      "src": "https://github.com/nvim-mini/mini.starter"
+    },
+    "mini.statuscolumn": {
+      "rev": "b53c1fa84e1b2f9ef78a86656c2546055376e0c3",
+      "src": "https://github.com/nvim-mini/mini.statuscolumn"
+    },
+    "mini.statusline": {
+      "rev": "5b71f198cf3a2039d1786362274316841379b665",
+      "src": "https://github.com/nvim-mini/mini.statusline"
+    },
+    "mini.trailspace": {
+      "rev": "50b96b876a3d599d7d61696ba947ac02f890ab74",
+      "src": "https://github.com/nvim-mini/mini.trailspace"
     },
     "neogit": {
       "rev": "8fd90675caf8b847280ca56f464b66030adad876",
@@ -85,6 +129,10 @@
       "rev": "8e1c0a389f20bf7f5b0dd0e00306c1247bda2595",
       "src": "https://github.com/windwp/nvim-ts-autotag"
     },
+    "pdfreader.nvim": {
+      "rev": "f8c067648b0c0d332a8d241111787a6b4d7ba061",
+      "src": "https://github.com/r-pletnev/pdfreader.nvim"
+    },
     "plenary.nvim": {
       "rev": "b9fd5226c2f76c951fc8ed5923d85e4de065e509",
       "src": "https://github.com/nvim-lua/plenary.nvim"
@@ -92,6 +140,14 @@
     "render-markdown.nvim": {
       "rev": "54380ca2a56c2b4d87e6225bcbd4acc9e2411392",
       "src": "https://github.com/meanderingprogrammer/render-markdown.nvim"
+    },
+    "snacks.nvim": {
+      "rev": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e",
+      "src": "https://github.com/folke/snacks.nvim"
+    },
+    "tabby.nvim": {
+      "rev": "3c130e1fcb598ce39a9c292847e32d7c3987cf11",
+      "src": "https://github.com/nanozuki/tabby.nvim"
     },
     "tabout.nvim": {
       "rev": "9a3499480a8e53dcaa665e2836f287e3b7764009",

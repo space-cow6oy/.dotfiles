@@ -3,9 +3,4 @@ emacs/eln-cache
 emacs/elpa
 emacs/elpaca
 emacs/transient
-nvr/chromium
-nvleet/chromium
-nvleet/go
-nvr/go
-nvim_main/nvim/node_modules
-nvim_main/nvim/ruff_cache
+nvim/nvim-pack-lick.json
